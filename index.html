@@ -808,8 +808,10 @@ const COLLECTION =
   "appData";
 
 
-const DOCUMENT =
-  "aquariumFish";
+firestoreRef =
+  firestore
+    .collection(COLLECTION)
+    .doc(currentUser.uid);
 
 
 let syncing = false;
