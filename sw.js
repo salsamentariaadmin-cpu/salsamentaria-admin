@@ -1,4 +1,4 @@
-const CACHE='aquarium-fish-v25';
+const CACHE='aquarium-fish-v26';
 const ASSETS=[
   './',
   './index.html',
