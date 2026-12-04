@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#087f8c">
-<meta name="description" content="Aquarium Fish - inventario, ventas, caja, clientes y encargos">
+<meta name="description" content="Salsamentaria Admin - inventario, ventas, caja, clientes y encargos">
 
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
 
-<title>Aquarium Fish</title>
+<title>Salsamentaria Admin</title>
 <style>
   .auth-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(248,250,252,.98)}
   .auth-gate.hidden{display:none}
@@ -67,8 +67,8 @@
 
 <body>
 
-<div id="splash" aria-label="Aquarium Fish">
-  <img src="splash-v7.png" alt="Aquarium Fish - Gestión del negocio">
+<div id="splash" aria-label="Salsamentaria Admin">
+  <img src="splash.svg" alt="Salsamentaria Admin - Gestión del negocio">
 </div>
 
 <div id="authGate" class="auth-gate">
@@ -76,7 +76,7 @@
     <div class="brand auth-brand">
       <img src="icon.svg" alt="">
       <div>
-        <strong>Aquarium Fish</strong>
+        <strong>Salsamentaria Admin</strong>
         <small>Acceso seguro</small>
       </div>
     </div>
@@ -101,7 +101,7 @@
   <div class="brand">
     <img src="icon.svg" alt="">
     <div>
-      <strong>Aquarium Fish</strong>
+      <strong>Salsamentaria Admin</strong>
       <small>Gestión del negocio</small>
     </div>
   </div>
@@ -109,7 +109,7 @@
   <div style="display:flex;gap:8px;align-items:center">
     <span id="syncBadge" class="sync-badge sync-neutral" title="Estado de sincronización">☁️ Preparando</span>
     <span id="authUserEmail" class="muted" style="font-size:12px"></span>
-    <button id="logoutBtn" class="ghost" type="button" onclick="aquariumLogout()">Salir</button>
+    <button id="logoutBtn" class="ghost" type="button" onclick="salsamentariaLogout()">Salir</button>
     <button id="installBtn" class="ghost hidden" type="button">
       Instalar
     </button>
@@ -121,8 +121,8 @@
 <section id="portada" class="screen active portada-screen">
   <div class="portada-card">
     <picture class="portada-picture">
-      <source media="(max-width: 699px)" srcset="aquarium-portada-mobile.png">
-      <img src="aquarium-portada-wide.png" alt="Aquarium Fish - Pasión por la vida acuática">
+      <source media="(max-width: 699px)" srcset="portada-mobile.svg">
+      <img src="portada-wide.svg" alt="Salsamentaria Admin - Gestión comercial">
     </picture>
     <button class="portada-enter" type="button" onclick="show('home')" aria-label="Entrar al sistema">
       <span>Entrar al sistema</span>
@@ -133,7 +133,7 @@
 <section id="home" class="screen dashboard-screen">
   <div class="dashboard-hero">
     <div>
-      <span class="dashboard-kicker">🐠 AQUARIUM FISH</span>
+      <span class="dashboard-kicker">📦 SALSAMENTARIA ADMIN</span>
       <h1>Panel de control</h1>
       <p>Tu negocio, resumido en una sola vista.</p>
     </div>
@@ -165,7 +165,7 @@
       <div id="dashboardSalesChart" class="dashboard-bars"></div>
     </div>
     <div class="panel dashboard-chart-panel">
-      <div class="dashboard-panel-head"><div><h2>🐠 Productos</h2><p class="muted">Más vendidos</p></div></div>
+      <div class="dashboard-panel-head"><div><h2>📦 Productos</h2><p class="muted">Más vendidos</p></div></div>
       <div id="dashboardProductChart" class="dashboard-hbars"></div>
     </div>
   </div>
@@ -427,7 +427,7 @@
   </div>
 
   <p class="muted">
-    Anota peces o accesorios que un cliente pidió
+    Anota productos que un cliente pidió
     y que no tienes disponibles.
   </p>
 
@@ -519,7 +519,7 @@
     <div class="sync-center-actions">
       <button type="button" class="primary" onclick="exportData(); refreshSyncCenter();">💾 Crear respaldo</button>
       <button type="button" onclick="document.getElementById('importFile').click()">📥 Restaurar respaldo</button>
-      <button type="button" onclick="window.aquariumRetrySync && window.aquariumRetrySync()">🔄 Sincronizar ahora</button>
+      <button type="button" onclick="window.salsamentariaRetrySync && window.salsamentariaRetrySync()">🔄 Sincronizar ahora</button>
     </div>
     <p id="syncCenterMessage" class="muted sync-center-message">Tus datos se guardan en este dispositivo y, cuando hay conexión, también en Firebase.</p>
   </div>
@@ -705,8 +705,8 @@ const firebaseConfig = {
   }
 
   const auth = firebase.auth();
-  window.AQ_AUTH_READY = false;
-  window.AQ_AUTH_USER = null;
+  window.SA_AUTH_READY = false;
+  window.SA_AUTH_USER = null;
 
   if(form){
     form.addEventListener("submit", async function(event){
@@ -731,8 +731,8 @@ const firebaseConfig = {
   }
 
   auth.onAuthStateChanged(function(user){
-    window.AQ_AUTH_USER = user || null;
-    window.AQ_AUTH_READY = true;
+    window.SA_AUTH_USER = user || null;
+    window.SA_AUTH_READY = true;
 
     if(user){
       const userEmail = document.getElementById("authUserEmail");
@@ -740,15 +740,16 @@ const firebaseConfig = {
       document.body.classList.remove("auth-locked");
       gate.classList.add("hidden");
       if(header) header.classList.remove("hidden");
-      window.dispatchEvent(new CustomEvent("aquarium-auth-ready"));
+      window.dispatchEvent(new CustomEvent("salsamentaria-auth-ready"));
     }else{
+      window.dispatchEvent(new CustomEvent("salsamentaria-auth-ended"));
       document.body.classList.add("auth-locked");
       gate.classList.remove("hidden");
       if(header) header.classList.add("hidden");
     }
   });
 
-  window.aquariumLogout = async function(){
+  window.salsamentariaLogout = async function(){
     try{
       await auth.signOut();
       window.location.reload();
@@ -772,11 +773,11 @@ const firebaseConfig = {
     if(badge){ badge.textContent=message.replace(/^.*?\s/,''); badge.className="sync-badge sync-error"; }
   }
   window.addEventListener("error", function(event){
-    console.error("Error de interfaz Aquarium Fish:", event.error || event.message);
+    console.error("Error de interfaz Salsamentaria Admin:", event.error || event.message);
     notify("⚠️ La aplicación encontró un problema. Tus datos locales siguen protegidos.");
   });
   window.addEventListener("unhandledrejection", function(event){
-    console.error("Error no controlado Aquarium Fish:", event.reason);
+    console.error("Error no controlado Salsamentaria Admin:", event.reason);
     notify("⚠️ No se pudo completar una operación. Inténtalo nuevamente.");
   });
 })();
@@ -801,17 +802,19 @@ const firebaseConfig = {
 
 
 let DATA_KEY =
-  "aquarium_fish_data_v5";
+  "salsamentaria_admin_data_v1";
 
 
 const COLLECTION =
-  "appData";
+  "salsamentariaData";
 
 let syncing = false;
 
 let ready = false;
 
 let uploadTimer = null;
+let unsubscribe = null;
+let startedUid = null;
 
 let firestoreRef = null;
 
@@ -984,14 +987,15 @@ function saveLocalV5(data){
       error
     );
 
-    return normalize(null);
+    throw error;
 
   }
 
 }
 
 
-window.aquariumPersistData = function(data){
+window.salsamentariaPersistData = function(data){
+  if(!currentUser || !window.SA_AUTH_USER || currentUser.uid !== window.SA_AUTH_USER.uid) throw new Error("Sesión no inicializada");
   const normalized = saveLocalV5(data);
   if(ready && firestoreRef && currentUser){
     setStatus("💾 Guardando cambios...");
@@ -1095,7 +1099,7 @@ function uploadLocalData(){
           lastCloudJSON =
             localJSON;
 
-          try{ localStorage.setItem("aquariumFishLastSync", new Date().toISOString()); }catch(_){ }
+          try{ localStorage.setItem((DATA_KEY + "_LastSync"), new Date().toISOString()); }catch(_){ }
 
           setStatus(
             "🟢 Datos sincronizados"
@@ -1242,7 +1246,7 @@ function applyRemoteData(remoteData){
     lastCloudJSON =
       remoteJSON;
 
-    try{ localStorage.setItem("aquariumFishLastSync", new Date().toISOString()); }catch(_){ }
+    try{ localStorage.setItem((DATA_KEY + "_LastSync"), new Date().toISOString()); }catch(_){ }
 
     setStatus(
       "🟢 Datos actualizados desde Firebase"
@@ -1268,7 +1272,7 @@ function initFirebase(){
 
   try{
 
-    currentUser = window.AQ_AUTH_USER || firebase.auth().currentUser;
+    currentUser = window.SA_AUTH_USER || firebase.auth().currentUser;
 
     if(!currentUser){
       throw new Error("Usuario no autenticado");
@@ -1341,7 +1345,7 @@ function initFirebase(){
 
 async function startSync(){
 
-  currentUser = window.AQ_AUTH_USER || firebase.auth().currentUser;
+  currentUser = window.SA_AUTH_USER || firebase.auth().currentUser;
 
   if(!currentUser || !firestoreRef){
     return;
@@ -1397,22 +1401,8 @@ async function startSync(){
       const rawSnapshotData =
         snapshot.data() || {};
 
-      // Migración única del documento antiguo: mientras las reglas antiguas
-      // siguen activas, asignamos el documento al usuario autenticado.
-      if(
-        !rawSnapshotData.ownerUid &&
-        currentUser
-      ){
-        await firestoreRef.set({
-          ownerUid: currentUser.uid,
-          data: rawSnapshotData.data || normalize(null),
-          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        }, { merge: true });
-      }else if(
-        rawSnapshotData.ownerUid &&
-        rawSnapshotData.ownerUid !== currentUser.uid
-      ){
-        throw new Error("El documento pertenece a otra cuenta de Aquarium Fish.");
+      if(rawSnapshotData.ownerUid !== currentUser.uid){
+        throw new Error("El documento no pertenece a esta cuenta.");
       }
 
       const cloudData =
@@ -1484,7 +1474,8 @@ async function startSync(){
     }
 
 
-    firestoreRef.onSnapshot(
+    if(unsubscribe) unsubscribe();
+    unsubscribe = firestoreRef.onSnapshot(
 
       function(snapshot){
 
@@ -1574,7 +1565,7 @@ async function startSync(){
 
           lastCloudJSON =
             remoteJSON;
-          try{ localStorage.setItem("aquariumFishLastSync", new Date().toISOString()); }catch(_){ }
+          try{ localStorage.setItem((DATA_KEY + "_LastSync"), new Date().toISOString()); }catch(_){ }
           refreshSyncCenter("Sincronización confirmada.");
 
           return;
@@ -1632,8 +1623,8 @@ function refreshSyncCenter(message){
   try{
     const local = getLocalData();
     const records = Object.values(local).reduce((sum,v)=>sum + (Array.isArray(v) ? v.length : 0), 0);
-    const lastSync = localStorage.getItem("aquariumFishLastSync");
-    const lastBackup = localStorage.getItem("aquariumFishLastBackup");
+    const lastSync = localStorage.getItem((DATA_KEY + "_LastSync"));
+    const lastBackup = localStorage.getItem((DATA_KEY + "_LastBackup"));
     const cloud = document.getElementById("syncCenterCloud");
     const state = document.getElementById("syncCenterState");
     const syncEl = document.getElementById("syncCenterLastSync");
@@ -1651,7 +1642,7 @@ function refreshSyncCenter(message){
 
 window.refreshSyncCenter = refreshSyncCenter;
 
-window.aquariumRetrySync = async function(){
+window.salsamentariaRetrySync = async function(){
   try{
     if(!currentUser){ setStatus("⚠️ Inicia sesión para sincronizar"); refreshSyncCenter("Inicia sesión para conectar con Firebase."); return; }
     setStatus("☁️ Sincronizando ahora...");
@@ -1668,10 +1659,17 @@ window.aquariumRetrySync = async function(){
 
 async function startAuthenticatedFirebase(){
 
-  if(!window.AQ_AUTH_USER){
+  if(!window.SA_AUTH_USER){
     return;
   }
 
+  const user = window.SA_AUTH_USER;
+  if(startedUid === user.uid) return;
+  startedUid = user.uid;
+  currentUser = user;
+  DATA_KEY = "salsamentaria_admin_data_v1_" + user.uid;
+  try { db = normalize(JSON.parse(localStorage.getItem(DATA_KEY) || "null")); } catch(error) { console.error(error); db = normalize(null); }
+  refreshApp();
   const connected = initFirebase();
 
   if(connected){
@@ -1683,22 +1681,24 @@ async function startAuthenticatedFirebase(){
 
 }
 
+window.addEventListener("salsamentaria-auth-ended", function(){
+  ready=false; clearTimeout(uploadTimer); if(unsubscribe) unsubscribe(); unsubscribe=null; firestoreRef=null; currentUser=null; startedUid=null; lastCloudJSON=null; db=normalize(null); refreshApp();
+});
+
 window.addEventListener(
-  "aquarium-auth-ready",
+  "salsamentaria-auth-ready",
   function(){
-    if(window.AQ_AUTH_USER){
+    if(window.SA_AUTH_USER){
       DATA_KEY =
-        window.AQ_DATA_KEY ||
-        ("aquarium_fish_data_v5_" + window.AQ_AUTH_USER.uid);
+        ("salsamentaria_admin_data_v1_" + window.SA_AUTH_USER.uid);
       startAuthenticatedFirebase();
     }
   }
 );
 
-if(window.AQ_AUTH_READY && window.AQ_AUTH_USER){
+if(window.SA_AUTH_READY && window.SA_AUTH_USER){
   DATA_KEY =
-    window.AQ_DATA_KEY ||
-    ("aquarium_fish_data_v5_" + window.AQ_AUTH_USER.uid);
+    ("salsamentaria_admin_data_v1_" + window.SA_AUTH_USER.uid);
   startAuthenticatedFirebase();
 }
 
@@ -1709,5 +1709,11 @@ if(window.AQ_AUTH_READY && window.AQ_AUTH_USER){
 
 
 
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(console.error);
+let installPrompt;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt=e; document.getElementById('installBtn').classList.remove('hidden'); });
+document.getElementById('installBtn').addEventListener('click', async () => { if(installPrompt){ await installPrompt.prompt(); installPrompt=null; document.getElementById('installBtn').classList.add('hidden'); } });
+</script>
 </body>
 </html>

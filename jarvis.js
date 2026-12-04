@@ -1,5 +1,5 @@
 /* =========================================================
-   JARVIS — Asistente de ventas por voz para Aquarium Fish
+   JARVIS — Asistente de ventas por voz para Salsamentaria Admin
    Capa independiente: no modifica la estructura de db ni app.js.
    ========================================================= */
 
@@ -63,7 +63,7 @@
       if(s.includes(c.name)){
         best=c; break;
       }
-      // Permite plural simple: "bailarinas" -> "bailarina".
+      // Permite plural simple: "salchichas" -> "salchicha".
       if(c.name.length>4 && s.includes(c.name+"s")){
         best=c; break;
       }
@@ -71,7 +71,7 @@
 
     if(best) return best;
 
-    // Coincidencia por palabras: útil cuando el usuario dice "comida para peces"
+    // Coincidencia por palabras: útil cuando el usuario dice "paquete de chorizos"
     const words=s.split(" ").filter(Boolean);
     return candidates.find(c=>{
       const cw=c.name.split(" ").filter(Boolean);
@@ -156,7 +156,7 @@
     const box=document.getElementById("jarvisResult");
     if(!box) return;
     if(!result){
-      box.innerHTML='<div class="jarvis-empty">Ejemplo: <b>“3 bailarinas, 2 koi y una comida para peces”</b></div>';
+      box.innerHTML='<div class="jarvis-empty">Ejemplo: <b>“3 salchichas, 2 jamones y una paquete de chorizos”</b></div>';
       return;
     }
 
@@ -198,7 +198,7 @@
 
     document.getElementById("jarvisPrepareSale")?.addEventListener("click",()=>{
       // Solo prepara el formulario existente. La venta NO se registra
-      // hasta que el usuario la confirme en Aquarium Fish.
+      // hasta que el usuario la confirme en Salsamentaria Admin.
       if(typeof window.openSale==="function"){
         window.openSale({
           customer:"",
@@ -459,7 +459,7 @@
       <div class="jarvis-card" role="dialog" aria-modal="true" aria-labelledby="jarvisTitle">
         <div class="jarvis-head">
           <div>
-            <div class="jarvis-kicker">AQUARIUM FISH</div>
+            <div class="jarvis-kicker">SALSAMENTARIA ADMIN</div>
             <h2 id="jarvisTitle">🤖 JARVIS</h2>
             <p>Asistente del negocio: consulta ventas, caja, inventario, clientes y cotizaciones.</p>
           </div>
@@ -467,7 +467,7 @@
         </div>
         <div class="jarvis-input-row">
           <input id="jarvisInput" type="text" autocomplete="off"
-            placeholder="Ej.: ¿cuánto vendimos hoy? o 3 bailarinas y 2 koi">
+            placeholder="Ej.: ¿cuánto vendimos hoy? o 3 salchichas y 2 jamones">
           <button type="button" id="jarvisMic" class="jarvis-mic" title="Hablar">🎙️</button>
         </div>
         <div id="jarvisStatus" class="jarvis-status">Listo.</div>

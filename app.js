@@ -1,4 +1,4 @@
-const KEY = "aquarium_fish_data_v5";
+const KEY = "salsamentaria_admin_data_v1";
 
 /* =========================================================
    ARRANQUE SEGURO Y AISLADO POR USUARIO
@@ -140,7 +140,7 @@ function parseLocalDate(value) {
 
   /*
      Primero intentamos el formato que utiliza
-     Aquarium Fish:
+     Salsamentaria Admin:
 
      d/m/yyyy, hh:mm:ss
   */
@@ -265,10 +265,10 @@ function sameDay(a,b){
 
 function save() {
   try{
-    if (typeof window.aquariumPersistData === "function") {
-      window.aquariumPersistData(db);
+    if (typeof window.salsamentariaPersistData === "function") {
+      window.salsamentariaPersistData(db);
     } else {
-      localStorage.setItem(KEY, JSON.stringify(db));
+      throw new Error("Almacenamiento de usuario no inicializado");
     }
     renderAll();
   }catch(error){
@@ -315,7 +315,7 @@ function show(tab) {
   document.body.classList.toggle("portada-mode", isPortada);
 
   const header = document.getElementById("appHeader");
-  if(header && window.AQ_AUTH_USER){
+  if(header && window.SA_AUTH_USER){
     header.classList.toggle("hidden", isPortada);
   }
 
@@ -377,14 +377,14 @@ function inventoryCategories() {
 
   const base = [
 
-    "Peces",
-    "Acuarios",
-    "Filtros",
-    "Iluminación",
-    "Sustratos",
-    "Decoración",
-    "Alimentos",
-    "Accesorios",
+    "Embutidos",
+    "Jamones",
+    "Salchichas",
+    "Chorizos",
+    "Quesos y lácteos",
+    "Carnes frías",
+    "Salsas y aderezos",
+    "Otros alimentos",
     "Otros"
 
   ];
@@ -1222,7 +1222,7 @@ function buildSaleReceiptText(sale,index) {
     getSaleCustomer(sale);
 
   const lines = [
-    "🐠 AQUARIUM FISH",
+    "📦 SALSAMENTARIA ADMIN",
     "COMPROBANTE DE VENTA",
     "",
     `No.: ${receiptNumber(index)}`,
@@ -1254,7 +1254,7 @@ function buildSaleReceiptText(sale,index) {
     `Pagado: ${money(salePaid(sale))}`,
     `Saldo: ${money(saleBalance(sale))}`,
     "",
-    "Gracias por elegir Aquarium Fish 🐠"
+    "Gracias por elegir Salsamentaria Admin 📦"
   );
 
   return lines.join("\n");
@@ -1471,7 +1471,7 @@ function printSaleReceipt(index) {
 
   const printWindow = window.open("", "_blank", "width=760,height=900");
   if(!printWindow){
-    alert("El navegador bloqueó la ventana de impresión. Permite ventanas emergentes para Aquarium Fish.");
+    alert("El navegador bloqueó la ventana de impresión. Permite ventanas emergentes para Salsamentaria Admin.");
     return;
   }
 
@@ -1480,7 +1480,7 @@ function printSaleReceipt(index) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Comprobante ${esc(receiptNumber(index))} - Aquarium Fish</title>
+<title>Comprobante ${esc(receiptNumber(index))} - Salsamentaria Admin</title>
 <style>
   @page{size:A4;margin:14mm}
   *{box-sizing:border-box}
@@ -1503,7 +1503,7 @@ function printSaleReceipt(index) {
 <body>
 <div class="sheet">
   <header class="header">
-    <div><div class="brand"><span>🐠</span> AQUARIUM FISH</div><div class="subtitle">Comprobante de venta</div></div>
+    <div><div class="brand"><span>📦</span> SALSAMENTARIA ADMIN</div><div class="subtitle">Comprobante de venta</div></div>
     <div class="doc"><div class="doc-title">VENTA</div><div class="doc-no">N.º ${esc(receiptNumber(index))}</div></div>
   </header>
 
@@ -1523,7 +1523,7 @@ function printSaleReceipt(index) {
   </div>
 
   ${sale.note ? `<div class="notes"><b>Nota</b>${esc(sale.note)}</div>` : ""}
-  <footer class="footer">Gracias por elegir Aquarium Fish 🐠<br>Conserve este comprobante como soporte de su compra.</footer>
+  <footer class="footer">Gracias por elegir Salsamentaria Admin 📦<br>Conserve este comprobante como soporte de su compra.</footer>
 </div>
 <script>window.onload=()=>{setTimeout(()=>window.print(),250)}<\/script>
 </body></html>`);
@@ -2456,7 +2456,7 @@ function duplicateQuote(quoteId){
 function shareSavedQuoteWhatsApp(quoteId){
   const q=findQuoteById(quoteId);
   if(!q){ alert("No se encontró la cotización."); return; }
-  const lines=["🐠 AQUARIUM FISH","COTIZACIÓN",`N.º ${q.id}`,""];
+  const lines=["📦 SALSAMENTARIA ADMIN","COTIZACIÓN",`N.º ${q.id}`,""];
   if(q.customer) lines.push(`Cliente: ${q.customer}`);
   if(q.phone) lines.push(`Teléfono: ${q.phone}`);
   if(q.customer||q.phone) lines.push("");
@@ -2465,7 +2465,7 @@ function shareSavedQuoteWhatsApp(quoteId){
   if(Number(q.discount||0)>0) lines.push(`Descuento: -${money(Number(q.discount||0))}`);
   lines.push(`TOTAL: ${money(Number(q.total||0))}`);
   if(q.note) lines.push("",`Nota: ${q.note}`);
-  lines.push("","Gracias por elegir Aquarium Fish 🐠");
+  lines.push("","Gracias por elegir Salsamentaria Admin 📦");
   let phone=String(q.phone||"").replace(/\D/g,"");
   if(/^3\d{9}$/.test(phone)) phone="57"+phone;
   const url=phone?`https://wa.me/${phone}?text=${encodeURIComponent(lines.join("\n"))}`:`https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`;
@@ -2478,7 +2478,7 @@ function printQuote(quoteId){
   const rows=(q.items||[]).map(item=>{ const qty=Math.max(1,Number(item.qty)||1); const price=Math.max(0,Number(item.unitPrice)||0); return `<tr><td>${esc(item.name||"Producto")}</td><td>${qty}</td><td>${money(price)}</td><td>${money(qty*price)}</td></tr>`; }).join("");
   const win=window.open("","_blank");
   if(!win){ alert("El navegador bloqueó la ventana de impresión. Permite ventanas emergentes para esta app."); return; }
-  win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(q.id)}</title><style>body{font-family:Arial,sans-serif;padding:30px;color:#172024;max-width:800px;margin:auto}h1{margin-bottom:4px}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{padding:9px;border-bottom:1px solid #ddd;text-align:left}th:nth-child(n+2),td:nth-child(n+2){text-align:right}.total{font-size:20px;font-weight:700;text-align:right;margin-top:18px}.muted{color:#68777b}</style></head><body><h1>🐠 AQUARIUM FISH</h1><div>COTIZACIÓN <strong>${esc(q.id)}</strong></div><p class="muted">${q.createdAt?esc(new Date(q.createdAt).toLocaleString("es-CO")):""}</p><p><strong>Cliente:</strong> ${esc(q.customer||"Cliente general")}<br>${q.phone?`<strong>Teléfono:</strong> ${esc(q.phone)}`:""}</p><table><thead><tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Importe</th></tr></thead><tbody>${rows}</tbody></table><p style="text-align:right">Subtotal: <strong>${money(Number(q.subtotal||0))}</strong><br>${Number(q.discount||0)>0?`Descuento: <strong>-${money(Number(q.discount||0))}</strong><br>`:""}<span class="total">TOTAL: ${money(Number(q.total||0))}</span></p>${q.note?`<p><strong>Nota:</strong><br>${esc(q.note)}</p>`:""}<p style="margin-top:30px;text-align:center" class="muted">Gracias por elegir Aquarium Fish 🐠</p><script>window.onload=()=>window.print()<\/script></body></html>`);
+  win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(q.id)}</title><style>body{font-family:Arial,sans-serif;padding:30px;color:#172024;max-width:800px;margin:auto}h1{margin-bottom:4px}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{padding:9px;border-bottom:1px solid #ddd;text-align:left}th:nth-child(n+2),td:nth-child(n+2){text-align:right}.total{font-size:20px;font-weight:700;text-align:right;margin-top:18px}.muted{color:#68777b}</style></head><body><h1>📦 SALSAMENTARIA ADMIN</h1><div>COTIZACIÓN <strong>${esc(q.id)}</strong></div><p class="muted">${q.createdAt?esc(new Date(q.createdAt).toLocaleString("es-CO")):""}</p><p><strong>Cliente:</strong> ${esc(q.customer||"Cliente general")}<br>${q.phone?`<strong>Teléfono:</strong> ${esc(q.phone)}`:""}</p><table><thead><tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Importe</th></tr></thead><tbody>${rows}</tbody></table><p style="text-align:right">Subtotal: <strong>${money(Number(q.subtotal||0))}</strong><br>${Number(q.discount||0)>0?`Descuento: <strong>-${money(Number(q.discount||0))}</strong><br>`:""}<span class="total">TOTAL: ${money(Number(q.total||0))}</span></p>${q.note?`<p><strong>Nota:</strong><br>${esc(q.note)}</p>`:""}<p style="margin-top:30px;text-align:center" class="muted">Gracias por elegir Salsamentaria Admin 📦</p><script>window.onload=()=>window.print()<\/script></body></html>`);
   win.document.close();
 }
 
@@ -2550,7 +2550,7 @@ function clearQuote(){
 
 function buildQuoteText(){
   const lines = [
-    "🐠 AQUARIUM FISH",
+    "📦 SALSAMENTARIA ADMIN",
     "COTIZACIÓN",
     ""
   ];
@@ -2585,7 +2585,7 @@ function buildQuoteText(){
   }
 
   lines.push("");
-  lines.push("Gracias por elegir Aquarium Fish 🐠");
+  lines.push("Gracias por elegir Salsamentaria Admin 📦");
 
   return lines.join("\n");
 }
@@ -3107,7 +3107,7 @@ function buildQuoteReportText(){
     `Total convertido: ${money(r.totalConverted)}`,
     `Porcentaje de conversión: ${r.conversionRate.toFixed(1)}%`,
     '',
-    'Aquarium Fish 🐠'
+    'Salsamentaria Admin 📦'
   ].join('\n');
 }
 
@@ -3117,7 +3117,7 @@ function shareQuoteReportWhatsApp(){
 
 function printQuoteReport(){
   const r=quoteReportData();
-  const html=`<!doctype html><html><head><meta charset="utf-8"><title>Reporte de cotizaciones</title><style>body{font-family:Arial,sans-serif;padding:28px;color:#17212b}h1{margin:0 0 6px;font-size:24px}.muted{color:#667781}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}.card{border:1px solid #d9e0e4;border-radius:12px;padding:16px}.value{font-size:22px;font-weight:700;margin-top:6px}@media print{button{display:none}}</style></head><body><h1>AQUARIUM FISH</h1><div class="muted">Reporte de cotizaciones</div><div class="muted">Generado: ${new Date().toLocaleString('es-CO')}</div><div class="grid"><div class="card">Cotizaciones<div class="value">${r.total}</div></div><div class="card">Pendientes<div class="value">${r.pending}</div></div><div class="card">Convertidas<div class="value">${r.converted}</div></div><div class="card">Rechazadas<div class="value">${r.rejected}</div></div><div class="card">Total cotizado<div class="value">${money(r.totalQuoted)}</div></div><div class="card">Total convertido<div class="value">${money(r.totalConverted)}</div></div><div class="card">Porcentaje de conversión<div class="value">${r.conversionRate.toFixed(1)}%</div></div></div><p style="margin-top:28px">Este reporte es informativo y no modifica inventario, caja ni cotizaciones.</p><button onclick="window.print()">Imprimir</button><script>window.onload=()=>setTimeout(()=>window.print(),250)</script></body></html>`;
+  const html=`<!doctype html><html><head><meta charset="utf-8"><title>Reporte de cotizaciones</title><style>body{font-family:Arial,sans-serif;padding:28px;color:#17212b}h1{margin:0 0 6px;font-size:24px}.muted{color:#667781}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}.card{border:1px solid #d9e0e4;border-radius:12px;padding:16px}.value{font-size:22px;font-weight:700;margin-top:6px}@media print{button{display:none}}</style></head><body><h1>SALSAMENTARIA ADMIN</h1><div class="muted">Reporte de cotizaciones</div><div class="muted">Generado: ${new Date().toLocaleString('es-CO')}</div><div class="grid"><div class="card">Cotizaciones<div class="value">${r.total}</div></div><div class="card">Pendientes<div class="value">${r.pending}</div></div><div class="card">Convertidas<div class="value">${r.converted}</div></div><div class="card">Rechazadas<div class="value">${r.rejected}</div></div><div class="card">Total cotizado<div class="value">${money(r.totalQuoted)}</div></div><div class="card">Total convertido<div class="value">${money(r.totalConverted)}</div></div><div class="card">Porcentaje de conversión<div class="value">${r.conversionRate.toFixed(1)}%</div></div></div><p style="margin-top:28px">Este reporte es informativo y no modifica inventario, caja ni cotizaciones.</p><button onclick="window.print()">Imprimir</button><script>window.onload=()=>setTimeout(()=>window.print(),250)</script></body></html>`;
   const w=window.open('','_blank','noopener');
   if(!w){ alert('El navegador bloqueó la ventana de impresión. Permite ventanas emergentes e inténtalo de nuevo.'); return; }
   w.document.write(html); w.document.close();
@@ -3193,13 +3193,13 @@ function renderQuoteIntelligence(){
 
 function buildQuoteIntelligenceText(){
   const d=quoteIntelligenceData();
-  return ['🧠 INTELIGENCIA COMERCIAL · COTIZADOR','',`Oportunidades activas: ${d.activeCount}`,`Valor pendiente: ${money(d.totalPending)}`,`Atención urgente: ${d.overdue+d.today}`,`Sin seguimiento: ${d.noFollowup}`,`Cotizaciones de valor alto: ${d.highValue.length}`,`Clientes con varias cotizaciones: ${d.repeatedCustomers}`,`Promedio pendiente: ${money(d.avg)}`,'','Aquarium Fish 🐠'].join('\n');
+  return ['🧠 INTELIGENCIA COMERCIAL · COTIZADOR','',`Oportunidades activas: ${d.activeCount}`,`Valor pendiente: ${money(d.totalPending)}`,`Atención urgente: ${d.overdue+d.today}`,`Sin seguimiento: ${d.noFollowup}`,`Cotizaciones de valor alto: ${d.highValue.length}`,`Clientes con varias cotizaciones: ${d.repeatedCustomers}`,`Promedio pendiente: ${money(d.avg)}`,'','Salsamentaria Admin 📦'].join('\n');
 }
 function shareQuoteIntelligenceWhatsApp(){ window.open('https://wa.me/?text='+encodeURIComponent(buildQuoteIntelligenceText()),'_blank','noopener'); }
 function printQuoteIntelligence(){
   const d=quoteIntelligenceData();
   const rows=d.opportunities.slice(0,15).map(q=>`<tr><td>${esc(q.id||'')}</td><td>${esc(q.customer||'Cliente general')}</td><td>${money(q.total||0)}</td><td>${esc(q.__reasons.join(', ')||'Normal')}</td></tr>`).join('');
-  const html=`<!doctype html><html><head><meta charset="utf-8"><title>Inteligencia comercial</title><style>body{font-family:Arial,sans-serif;padding:28px;color:#17212b}h1{margin:0 0 6px}.muted{color:#667781}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0}.card{border:1px solid #d9e0e4;border-radius:10px;padding:14px}.value{font-size:20px;font-weight:700;margin-top:5px}table{width:100%;border-collapse:collapse;margin-top:18px}th,td{border:1px solid #d9e0e4;padding:8px;text-align:left}th{font-weight:700}@media print{button{display:none}}</style></head><body><h1>AQUARIUM FISH</h1><div class="muted">Inteligencia comercial del cotizador · ${new Date().toLocaleString('es-CO')}</div><div class="grid"><div class="card">Oportunidades activas<div class="value">${d.activeCount}</div></div><div class="card">Valor pendiente<div class="value">${money(d.totalPending)}</div></div><div class="card">Atención urgente<div class="value">${d.overdue+d.today}</div></div><div class="card">Sin seguimiento<div class="value">${d.noFollowup}</div></div></div><h2>Oportunidades prioritarias</h2><table><thead><tr><th>Cotización</th><th>Cliente</th><th>Valor</th><th>Motivos</th></tr></thead><tbody>${rows||'<tr><td colspan="4">No hay oportunidades activas.</td></tr>'}</tbody></table><p class="muted">Este análisis es informativo y no modifica inventario, caja, ventas ni clientes.</p><button onclick="window.print()">Imprimir</button><script>window.onload=()=>setTimeout(()=>window.print(),250)</script></body></html>`;
+  const html=`<!doctype html><html><head><meta charset="utf-8"><title>Inteligencia comercial</title><style>body{font-family:Arial,sans-serif;padding:28px;color:#17212b}h1{margin:0 0 6px}.muted{color:#667781}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0}.card{border:1px solid #d9e0e4;border-radius:10px;padding:14px}.value{font-size:20px;font-weight:700;margin-top:5px}table{width:100%;border-collapse:collapse;margin-top:18px}th,td{border:1px solid #d9e0e4;padding:8px;text-align:left}th{font-weight:700}@media print{button{display:none}}</style></head><body><h1>SALSAMENTARIA ADMIN</h1><div class="muted">Inteligencia comercial del cotizador · ${new Date().toLocaleString('es-CO')}</div><div class="grid"><div class="card">Oportunidades activas<div class="value">${d.activeCount}</div></div><div class="card">Valor pendiente<div class="value">${money(d.totalPending)}</div></div><div class="card">Atención urgente<div class="value">${d.overdue+d.today}</div></div><div class="card">Sin seguimiento<div class="value">${d.noFollowup}</div></div></div><h2>Oportunidades prioritarias</h2><table><thead><tr><th>Cotización</th><th>Cliente</th><th>Valor</th><th>Motivos</th></tr></thead><tbody>${rows||'<tr><td colspan="4">No hay oportunidades activas.</td></tr>'}</tbody></table><p class="muted">Este análisis es informativo y no modifica inventario, caja, ventas ni clientes.</p><button onclick="window.print()">Imprimir</button><script>window.onload=()=>setTimeout(()=>window.print(),250)</script></body></html>`;
   const w=window.open('','_blank','noopener'); if(!w){alert('El navegador bloqueó la ventana de impresión. Permite ventanas emergentes e inténtalo de nuevo.');return;} w.document.write(html);w.document.close();
 }
 
@@ -3291,7 +3291,7 @@ function showQuoteBrowserNotification(force=false){
   const a=quoteAutomationData();
   const count=a.overdue+a.today;
   if(!force && !count) return;
-  const title=count ? `🔔 ${count} cotización(es) requieren atención` : '🔔 Aquarium Fish';
+  const title=count ? `🔔 ${count} cotización(es) requieren atención` : '🔔 Salsamentaria Admin';
   const body=count ? `${a.overdue} vencida(s) · ${a.today} para hoy` : 'No hay seguimientos urgentes.';
   try{
     const n=new Notification(title,{body});
@@ -3301,12 +3301,12 @@ function showQuoteBrowserNotification(force=false){
 
 function maybeNotifyQuoteFollowups(){
   try{
-    if(localStorage.getItem('aquarium_quote_alerts_last')===new Date().toISOString().slice(0,10)) return;
+    if(localStorage.getItem((KEY + "_" + window.SA_AUTH_USER?.uid + "_quote_alerts_last"))===new Date().toISOString().slice(0,10)) return;
     if(!('Notification' in window) || Notification.permission!=='granted') return;
     const a=quoteAutomationData();
     if(!(a.overdue+a.today)) return;
     showQuoteBrowserNotification(false);
-    localStorage.setItem('aquarium_quote_alerts_last',new Date().toISOString().slice(0,10));
+    localStorage.setItem((KEY + "_" + window.SA_AUTH_USER?.uid + "_quote_alerts_last"),new Date().toISOString().slice(0,10));
   }catch(e){ console.warn('Aviso de cotizaciones:',e); }
 }
 
@@ -4199,7 +4199,7 @@ function openProduct(
           name: "",
 
           category:
-            "Peces",
+            "Embutidos",
 
           cost: 0,
 
@@ -8123,7 +8123,7 @@ function closeInternal() {
 
 function backupPayload(){
   return {
-    app: "Aquarium Fish",
+    app: "Salsamentaria Admin",
     backupVersion: 2,
     createdAt: new Date().toISOString(),
     data: db
@@ -8137,22 +8137,23 @@ function exportData(){
   const link = document.createElement("a");
   link.href = url;
   const stamp = new Date().toISOString().slice(0,10);
-  link.download = `aquarium-fish-respaldo-${stamp}.json`;
+  link.download = `salsamentaria-admin-respaldo-${stamp}.json`;
   document.body.appendChild(link);
   link.click();
   link.remove();
   URL.revokeObjectURL(url);
-  try{ localStorage.setItem("aquariumFishLastBackup", payload.createdAt); }catch(_){ }
+  try{ localStorage.setItem((KEY + "_" + window.SA_AUTH_USER?.uid + "_LastBackup"), payload.createdAt); }catch(_){ }
   if(typeof window.refreshSyncCenter === "function") window.refreshSyncCenter("Respaldo descargado correctamente.");
   renderMore();
 }
 
 function normalizeImportedData(source){
   if(!source || typeof source !== "object") throw new Error("Formato inválido");
+  if(source.app !== "Salsamentaria Admin") throw new Error("Respaldo de otra aplicación o sin identificación");
   const candidate = source.data && typeof source.data === "object" ? source.data : source;
   const keys = ["products","sales","moves","customers","quotes","orders","cash"];
   const recognized = keys.filter(k => Array.isArray(candidate[k]));
-  if(!recognized.length) throw new Error("El archivo no contiene datos de Aquarium Fish.");
+  if(!recognized.length) throw new Error("El archivo no contiene datos de Salsamentaria Admin.");
   const result = {};
   keys.forEach(k => { result[k] = Array.isArray(candidate[k]) ? candidate[k] : []; });
   return result;
@@ -8177,7 +8178,7 @@ function importData(input){
       alert("Respaldo restaurado correctamente.");
     }catch(error){
       console.error("Error restaurando respaldo:",error);
-      alert("No se pudo restaurar el respaldo. El archivo no tiene un formato válido de Aquarium Fish.");
+      alert("No se pudo restaurar el respaldo. El archivo no tiene un formato válido de Salsamentaria Admin.");
     }finally{
       input.value = "";
     }
@@ -8213,10 +8214,10 @@ function bindSearches(){
    ========================================================= */
 
 function applyMobileLayout(){
-  if(document.getElementById("aquariumMobileLayout")) return;
+  if(document.getElementById("salsamentariaMobileLayout")) return;
 
   const style=document.createElement("style");
-  style.id="aquariumMobileLayout";
+  style.id="salsamentariaMobileLayout";
   style.textContent=`
     @media (max-width: 700px){
       html, body{width:100%;max-width:100%;overflow-x:hidden;}
@@ -8313,9 +8314,9 @@ function exposeFunctions(){
    NAVEGACIÓN PRINCIPAL REORGANIZADA
    ========================================================= */
 function applyMainNavigationLayout(){
-  if(document.getElementById("aquariumMainNavLayout")) return;
+  if(document.getElementById("salsamentariaMainNavLayout")) return;
   const style=document.createElement("style");
-  style.id="aquariumMainNavLayout";
+  style.id="salsamentariaMainNavLayout";
   style.textContent=`#more .panel{transition:transform .15s ease,box-shadow .15s ease}#more .panel:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.08)}@media(max-width:700px){#more .cards{grid-template-columns:1fr !important}}`;
   document.head.appendChild(style);
 }
@@ -8398,7 +8399,7 @@ function availabilityMessage(){
   const rows = availabilityProducts();
   const date = new Date().toLocaleDateString("es-CO", {day:"2-digit", month:"2-digit", year:"numeric"});
   const lines = [
-    "🐠 AQUARIUM FISH",
+    "📦 SALSAMENTARIA ADMIN",
     `📋 ${availabilityLabel()}`,
     `📅 Actualizado: ${date}`,
     ""
@@ -8463,7 +8464,7 @@ function renderAvailabilityList(){
     <div class="availability-preview">
       <div class="availability-preview-head">
         <div>
-          <b>🐠 AQUARIUM FISH</b>
+          <b>📦 SALSAMENTARIA ADMIN</b>
           <h3>${esc(availabilityLabel())}</h3>
           <small>Actualizado: ${date}</small>
         </div>
@@ -8525,9 +8526,9 @@ function printAvailabilityList(){
   const popup = window.open("", "_blank", "width=700,height=850");
   if(!popup){ alert("El navegador bloqueó la ventana de impresión. Permite ventanas emergentes para este sitio e inténtalo de nuevo."); return; }
   popup.document.open();
-  popup.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${title} · Aquarium Fish</title><style>
+  popup.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${title} · Salsamentaria Admin</title><style>
     *{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;margin:0;padding:34px;color:#17313a;background:#fff}main{max-width:680px;margin:auto;border:1px solid #d9e6e9;border-radius:18px;padding:28px}h1{margin:4px 0 6px;font-size:27px}p{color:#60777d;margin:0 0 22px}.brand{font-size:13px;font-weight:800;letter-spacing:.08em}.date{font-size:12px;color:#71858a}.list{margin:20px 0;border-top:1px solid #d9e6e9}li{list-style:none;display:flex;justify-content:space-between;gap:15px;padding:12px 4px;border-bottom:1px solid #e8eff0;font-size:16px}.note{margin-top:22px;padding:12px;border-radius:10px;background:#f3f8f9;color:#587077;font-size:12px}@media print{body{padding:0}main{border:0;max-width:none;padding:18px}}
-  </style></head><body><main><div class="brand">🐠 AQUARIUM FISH</div><h1>${title}</h1><p>Listado de productos disponibles · ${date}</p><ul class="list">${items}</ul><div class="note">Consulta disponibilidad antes de realizar tu pedido.</div></main><script>window.onload=function(){setTimeout(function(){window.print();},250)};<\/script></body></html>`);
+  </style></head><body><main><div class="brand">📦 SALSAMENTARIA ADMIN</div><h1>${title}</h1><p>Listado de productos disponibles · ${date}</p><ul class="list">${items}</ul><div class="note">Consulta disponibilidad antes de realizar tu pedido.</div></main><script>window.onload=function(){setTimeout(function(){window.print();},250)};<\/script></body></html>`);
   popup.document.close();
 }
 
@@ -8817,7 +8818,7 @@ function runSystemAudit(){
   const records=collections.reduce((n,k)=>n+(Array.isArray(db[k])?db[k].length:0),0);
   add("Datos locales",badData.length===0,badData.length?`Colecciones inválidas: ${badData.join(", ")}`:`${records} registros disponibles.`);
   let storageOk=true;
-  try{ const k="__af_stagef_test"; localStorage.setItem(k,"1"); localStorage.removeItem(k); }catch(_){ storageOk=false; }
+  try{ const k="__sa_storage_test"; localStorage.setItem(k,"1"); localStorage.removeItem(k); }catch(_){ storageOk=false; }
   add("Almacenamiento",storageOk,storageOk?"El navegador permite guardar datos locales.":"El almacenamiento local no está disponible.");
   const swSupported="serviceWorker" in navigator;
   add("PWA",swSupported,swSupported?"El navegador soporta Service Worker.":"Este navegador no soporta Service Worker.");
@@ -8870,7 +8871,7 @@ function renderMoves(){
 function renderMore(){
   const overview=document.getElementById("moreOverview");
   if(!overview) return;
-  const lastBackup = (()=>{try{return localStorage.getItem("aquariumFishLastBackup")}catch(_){return null}})();
+  const lastBackup = (()=>{try{return localStorage.getItem((KEY + "_" + window.SA_AUTH_USER?.uid + "_LastBackup"))}catch(_){return null}})();
   const backupText=lastBackup ? new Date(lastBackup).toLocaleString("es-CO") : "Aún no registrado en este dispositivo";
   const activeOrders=(db.orders||[]).filter(o=>!['Entregado','Cancelado'].includes(String(o.status||'Pendiente'))).length;
   const pendingQuotes=(db.quotes||[]).filter(q=>!q.convertedSaleId && !['Rechazada','Cancelada'].includes(String(q.status||''))).length;
@@ -8883,8 +8884,8 @@ function renderMore(){
 function showBackupCenter(){
   const panel=document.getElementById("moreBackupPanel");
   if(!panel) return;
-  const last=(()=>{try{return localStorage.getItem("aquariumFishLastBackup")}catch(_){return null}})();
+  const last=(()=>{try{return localStorage.getItem((KEY + "_" + window.SA_AUTH_USER?.uid + "_LastBackup"))}catch(_){return null}})();
   panel.style.display="block";
-  panel.innerHTML=`<div class="more-backup-head"><div><h2>💾 Centro de respaldo</h2><p class="muted">Protege tus datos antes de restaurar o cambiar información.</p></div><button type="button" onclick="document.getElementById('moreBackupPanel').style.display='none'">×</button></div><div class="more-backup-actions"><button class="primary" type="button" onclick="exportData()">⬇️ Descargar respaldo</button><button type="button" onclick="document.getElementById('importFile').click()">⬆️ Restaurar respaldo</button></div><p class="muted">Registros actuales: <b>${Object.values(db).reduce((s,v)=>s+(Array.isArray(v)?v.length:0),0)}</b> · Último respaldo desde este dispositivo: <b>${last?new Date(last).toLocaleString('es-CO'):"no registrado"}</b></p><div class="more-safety-note">🛡️ Al restaurar, la aplicación descarga primero una copia de los datos actuales. Los respaldos antiguos de Aquarium Fish siguen siendo compatibles.</div>`;
+  panel.innerHTML=`<div class="more-backup-head"><div><h2>💾 Centro de respaldo</h2><p class="muted">Protege tus datos antes de restaurar o cambiar información.</p></div><button type="button" onclick="document.getElementById('moreBackupPanel').style.display='none'">×</button></div><div class="more-backup-actions"><button class="primary" type="button" onclick="exportData()">⬇️ Descargar respaldo</button><button type="button" onclick="document.getElementById('importFile').click()">⬆️ Restaurar respaldo</button></div><p class="muted">Registros actuales: <b>${Object.values(db).reduce((s,v)=>s+(Array.isArray(v)?v.length:0),0)}</b> · Último respaldo desde este dispositivo: <b>${last?new Date(last).toLocaleString('es-CO'):"no registrado"}</b></p><div class="more-safety-note">🛡️ Al restaurar, la aplicación descarga primero una copia de los datos actuales. Los respaldos antiguos de Salsamentaria Admin siguen siendo compatibles.</div>`;
   panel.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
