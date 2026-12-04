@@ -807,13 +807,6 @@ let DATA_KEY =
 const COLLECTION =
   "appData";
 
-
-firestoreRef =
-  firestore
-    .collection(COLLECTION)
-    .doc(currentUser.uid);
-
-
 let syncing = false;
 
 let ready = false;
@@ -1314,7 +1307,7 @@ function initFirebase(){
           COLLECTION
         )
         .doc(
-          DOCUMENT
+          currentUser.uid
         );
 
 
